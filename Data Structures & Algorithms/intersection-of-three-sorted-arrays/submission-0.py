@@ -1,0 +1,15 @@
+class Solution:
+    def arraysIntersection(self, arr1: List[int], arr2: List[int], arr3: List[int]) -> List[int]:
+        counts = {}
+        arr = arr1 + arr2 + arr3
+        for num in arr:
+            if num not in counts.keys():
+                counts[num] = 1
+            else:
+                counts[num] += 1
+        res = []
+        for key, value in counts.items():
+            if value == 3:
+                res.append(key)
+        res.sort()
+        return res
